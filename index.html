@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="ptp, parallel, token, prediction, language, model, speculative, decoding, justus, will">
+
+
+  <title> PTP </title>
+
+  <link rel="icon" type="image/svg" href="images/favicon.svg?">
+  <link rel="mask-icon" href="images/favicon.svg?" color="#ff3500">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="css/bulma.min.css" rel="stylesheet">
+  <link href="css/bulma-carousel.min.css" rel="stylesheet">
+  <link href="css/bulma-slider.min.css" rel="stylesheet">
+  <link href="css/fontawesome.all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
+  <link href="css/index.css" rel="stylesheet">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="js/fontawesome.all.min.js"></script>
+  <script src="js/bulma-carousel.min.js"></script>
+  <script src="js/bulma-slider.min.js"></script>
+  <script src="js/index.js"></script>
+</head>
+
+<body>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Parallel Token Prediction for Language Models</h1>
+          <!-- Paper authors -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://fdraxler.github.io" target="_blank">Felix Draxler</a>*,</span>
+            <span class="author-block">
+              <a href="https://www.justuswill.com" target="_blank">Justus Will</a>*,</span>
+            <span class="author-block">
+              <a href="https://www.farrinsofian.com" target="_blank">Farrin Marouf Sofian</a>,</span>
+            <span class="author-block">
+              <a href="https://karaletsos.com" target="_blank">Theofanis Karaletsos</a>,</span>
+            <span class="author-block">
+              <a href="https://sameersingh.org" target="_blank">Sameer Singh</a>,</span>
+            <span class="author-block">
+              <a href="https://www.stephanmandt.com" target="_blank">Stephan Mandt</a>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">ICLR '26</span>
+            <span class="eql-cntrb"><small><br><sup>*</sup>Equal Contribution</small></span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+
+              <!-- Arxiv PDF link -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2512.21323v2" target="_blank"
+                class="external-link button is-normal is-dark">
+                <span class="icon">
+                  <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- GitHub link -->
+              <span class="link-block">
+                <a href="https://github.com/mandt-lab/ptp" target="_blank"
+                class="external-link button is-normal is-dark">
+                <span class="icon">
+                  <i class="fab fa-github"></i>
+                </span>
+                <span>Code</span>
+                </a>
+              </span>
+
+              <!-- ArXiv abstract Link -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2512.21323" target="_blank"
+                class="external-link button is-normal is-dark">
+                <span class="icon">
+                  <i class="ai ai-arxiv"></i>
+                </span>
+                <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser image -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="images/ar-vs-ptp.png" style="height: auto; width: auto;" alt="AR vs PTP comparison"/>
+      <h2 class="subtitle has-text-centered">
+        By the time our PTP model <em>(right)</em> has generated an entire function, its autoregressive teacher <em>(left)</em>
+        is still busy with the function header. <span style="background:#d4ecd4; padding:0 3px;">Green</span> tokens are
+        generated during one PTP call; <span style="background:#e8e8e8; padding:0 3px;">gray</span> tokens show the
+        remaining steps the autoregressive model would still need.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- TLDR -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">TLDR</h2>
+        <div class="content has-text-justified">
+          <p>
+            PTP is a general-purpose framework for <strong>predicting multiple tokens in a single model call</strong>.
+            Instead of sampling post-hoc, PTP feeds the source of randomness (auxiliary variables) directly into the
+            model, making future tokens deterministic and thus jointly predictable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Autoregressive decoding in language models is inherently slow, generating only one token per forward pass.
+            We propose Parallel Token Prediction (PTP), a general-purpose framework for predicting multiple tokens in a
+            single model call. PTP moves the source of randomness from post-hoc sampling to random input variables,
+            making future tokens deterministic functions of those inputs and thus jointly predictable in a single forward
+            pass. We prove that a single PTP call can represent arbitrary dependencies between tokens. PTP is trained by
+            distilling an existing model or through inverse autoregressive training without a teacher. Experimentally,
+            PTP achieves a <strong>2.4&times; wall-clock speedup</strong> on a diverse-task speculative decoding benchmark.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Methodology -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="column has-text-centered">
+      <h2 class="title is-3">How It Works</h2>
+
+      <!-- Block 1: Parallel Token Prediction -->
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Parallel Token Prediction</h3>
+        <p>
+          Classical autoregressive decoding generates one token per forward pass: each token must be sampled before the
+          next can be predicted. PTP breaks this dependency by introducing auxiliary uniform random variables
+          u<sub>1</sub>, &hellip;, u<sub>n</sub> as additional model inputs. Since each u<sub>i</sub> uniquely determines
+          the sampled token t<sub>i</sub>, the model can predict all future tokens jointly in a single forward pass.
+          We prove that this holds for <em>arbitrary</em> dependencies between tokens. PTP is as expressive as
+          any autoregressive model.
+        </p>
+      </div>
+      <img src="images/sampling-comparison.png" style="height: auto; width: auto;" alt="PTP sampling diagram"/>
+
+      <!-- Block 2: Error Correction -->
+      <div class="content has-text-justified" style="margin-top: 2rem;">
+        <h3 class="title is-4">Partial Quadratic Decoding</h3>
+        <p>
+          To produce text identical to a base model, PTP is used as a draft model in speculative decoding: it proposes
+          several tokens in one call and uses the base model to verify them. We introduce
+          <strong>Partial Quadratic Decoding</strong> &mdash; a strategy that allows for token proposal and
+          verification in parallel with a single model call, leveraging PTP&rsquo;s confidence estimates to allocate compute
+          efficiently and maximize accepted tokens per step.
+        </p>
+      </div>
+      <img src="images/error-correction.png" style="height: auto; width: auto;" alt="Partial Quadratic Decoding"/>
+
+      <!-- Block 3: Why Auxiliaries Matter -->
+      <div class="content has-text-justified" style="margin-top: 2rem;">
+        <h3 class="title is-4">Why Auxiliary Variables Matter</h3>
+        <p>
+          Prior approaches that predict tokens independently are fundamentally limited: later tokens are averaged over
+          incompatible earlier choices, producing spurious combinations like <code>def numpy</code> or
+          <code>import find</code>. By conditioning on auxiliary variables, PTP natively coordinates all predictions and yields
+          coherent token sequences.
+        </p>
+      </div>
+      <img src="images/independent-failure.png" style="height: auto; width: auto;" alt="Independent vs coordinated prediction"/>
+
+      <!-- Block 4: Results -->
+      <div class="content has-text-justified" style="margin-top: 2rem;">
+        <h3 class="title is-4">Results</h3>
+        <p>
+          We finetune a <strong>Vicuna-7B</strong> student using a gated LoRA adapter on ShareGPT data and
+          evaluate on <strong>SpecBench</strong>, a diverse benchmark spanning multi-turn conversation, translation,
+          summarization, question answering, math, and retrieval-augmented generation. O-PTP achieves the best
+          overall wall-clock speedup of <strong>2.4&times;</strong> and <strong>4.2 accepted tokens per step</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BibTex citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <pre><code>@inproceedings{draxler2026parallel,
+  title={Parallel Token Prediction for Language Models},
+  author={Felix Draxler and Justus Will and Farrin Marouf Sofian and Theofanis Karaletsos and Sameer Singh and Stephan Mandt},
+  booktitle={International Conference on Learning Representations},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            &copy; Copyright
+            <span id="copyright">
+              <script>
+                  document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))
+              </script>
+            </span>
+            Justus Will. Adapted from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">here</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
