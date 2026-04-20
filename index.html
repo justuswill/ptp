@@ -31,18 +31,19 @@
       --color-background-secondary: #f5f5f5;
       --border-radius-lg: 8px;
     }
-    .wrap { display: flex; gap: 2rem; padding: 1rem 0; font-family: var(--font-mono); font-size: 17px; align-items: flex-start; width: 100%; box-sizing: border-box; }
-    .panel { flex: 1; min-width: 0; }
+    .wrap { display: flex; gap: 0.75rem; padding: 1rem 0; font-family: var(--font-mono); font-size: 17px; align-items: flex-start; width: 100%; box-sizing: border-box; }
+    .panel { flex: 1 1 0; min-width: 0; }
     .panel-label { font-family: var(--font-sans); font-size: 17px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .5rem; }
-    .code-box { border: 1.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: .3rem .4rem; height: 142px; line-height: 1.4; overflow: hidden; }
+    .code-box { border: 1.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding: .3rem .4rem; height: 142px; line-height: 1.4; overflow: hidden; width: 100%; box-sizing: border-box; transition: height 0.4s ease; }
     .code-box.left-box { border-color: #E9A84C; }
     .code-box.right-box { border-color: #4aad6e; }
     .tok { display: inline-block; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 2px; padding: 0 1px; margin: 0; white-space: pre; transition: background .25s, color .25s, opacity .25s; font-size: 17px; }
     .tok.accepted { background: #d4f0df; color: #1d6b3e; border-color: #7ecfa0; }
     .tok.proposed { background: #dbeeff; color: #1a4a7a; border-color: #90bfef; }
     .tok.fading { opacity: 0; }
-    .arrow-wrap { display: flex; align-items: center; padding-top: 2.5rem; }
-    .arrow { font-size: 1.4rem; color: var(--color-text-secondary); }
+    .arrow-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; transition: height 0.4s ease; }
+    .arrow { font-size: 0.9rem; color: var(--color-text-secondary); width: 64px; text-align: center; }
+    .arrow-steps { font-family: var(--font-sans); font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
     .step-badge { font-family: var(--font-sans); font-size: 17px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; padding: 2px 10px; color: var(--color-text-secondary); margin-top: .5rem; display: inline-block; }
     .controls { display: flex; gap: 8px; margin-top: 1.25rem; flex-wrap: wrap; }
   </style>
@@ -136,7 +137,10 @@
             <div class="code-box left-box" id="left-box"></div>
             <p class="subtitle has-text-centered" style="margin-top:0.5rem;">Autoregressive</p>
           </div>
-          <div class="arrow-wrap"><div class="arrow">→</div></div>
+          <div class="arrow-wrap">
+            <div class="arrow" id="arrow-label">→</div>
+            <div class="arrow-steps">steps</div>
+          </div>
           <div class="panel">
             <div class="code-box right-box" id="right-box"></div>
             <p class="subtitle has-text-centered" style="margin-top:0.5rem;">PTP</p>
@@ -292,6 +296,7 @@
 const EXAMPLES = [
   {
     boxHeight: '142px',
+    arrowLeft: 37, arrowRight: 5,
     tokens: [
       {t:'def',nl:false},{t:' factor',nl:false},{t:'ial',nl:false},{t:'(',nl:false},{t:'num',nl:false},{t:')',nl:false},{t:':',nl:true},
       {t:'    ',nl:false,indent:true},{t:'if',nl:false},{t:' num',nl:false},{t:' <=',nl:false},{t:' 1',nl:false},{t:':',nl:true},
@@ -308,8 +313,9 @@ const EXAMPLES = [
   },
   {
     boxHeight: '244px',
+    arrowLeft: 95, arrowRight: 14,
     tokens: [
-      {t:'Machine',nl:false},{t:' learning',nl:false},{t:' is',nl:false},{t:' a',nl:false},{t:' subset',nl:false},{t:' of',nl:false},{t:' artificial',nl:false},{t:' intelligence',nl:false},{t:' that',nl:false},{t:' involves',nl:false},{t:' the',nl:false},{t:' use',nl:false},{t:' of',nl:false},{t:' algorithms',nl:false},{t:' to',nl:false},{t:' enable',nl:false},{t:' a',nl:false},{t:' system',nl:false},{t:' to',nl:false},{t:' improve',nl:false},{t:' its',nl:false},{t:' performance',nl:false},{t:' on',nl:false},{t:' a',nl:false},{t:' specific',nl:false},{t:' task',nl:false},{t:' over',nl:false},{t:' time',nl:false},{t:'.',nl:false},{t:' It',nl:false},{t:' involves',nl:false},{t:' training',nl:false},{t:' a',nl:false},{t:' model',nl:false},{t:' on',nl:false},{t:' a',nl:false},{t:' dataset',nl:false},{t:',',nl:false},{t:' where',nl:false},{t:' the',nl:false},{t:' model',nl:false},{t:' lear',nl:false},{t:'ns',nl:false},{t:' to',nl:false},{t:' make',nl:false},{t:' predictions',nl:false},{t:' or',nl:false},{t:' dec',nl:false},{t:'isions',nl:false},{t:' based',nl:false},{t:' on',nl:false},{t:' the',nl:false},{t:' patterns',nl:false},{t:' and',nl:false},{t:' relationships',nl:false},{t:' in',nl:false},{t:' the',nl:false},{t:' data',nl:false},{t:'.',nl:true},
+      {t:'Machine',nl:false},{t:' learning',nl:false},{t:' is',nl:false},{t:' a',nl:false},{t:' subset',nl:false},{t:' of',nl:false},{t:' artificial',nl:false},{t:' intelligence',nl:false},{t:' that',nl:false},{t:' involves',nl:false},{t:' the',nl:false},{t:' use',nl:false},{t:' of',nl:false},{t:' algorithms',nl:false},{t:' to',nl:false},{t:' enable',nl:false},{t:' a',nl:false},{t:' system',nl:false},{t:' to',nl:false},{t:' improve',nl:false},{t:' its',nl:false},{t:' performance',nl:false},{t:' on',nl:false},{t:' a',nl:false},{t:' specific',nl:false},{t:' task',nl:false},{t:' over',nl:false},{t:' time',nl:false},{t:'.',nl:false},{t:' It',nl:false},{t:' involves',nl:false},{t:' training',nl:false},{t:' a',nl:false},{t:' model',nl:false},{t:' on',nl:false},{t:' a',nl:false},{t:' dataset',nl:false},{t:',',nl:false},{t:' where',nl:false},{t:' the',nl:false},{t:' model',nl:false},{t:' lear',nl:false},{t:'ns',nl:false},{t:' to',nl:false},{t:' make',nl:false},{t:' predictions',nl:false},{t:' or',nl:false},{t:' dec',nl:false},{t:'isions',nl:false},{t:' based',nl:false},{t:' on',nl:false},{t:' the',nl:false},{t:' patterns',nl:true},{t:' and',nl:false},{t:' relationships',nl:false},{t:' in',nl:false},{t:' the',nl:false},{t:' data',nl:false},{t:'.',nl:true},
     ],
     predictions: [
       {candidates:['Machine',' learning',' is',' a',' subset',' of',' artificial',' intelligence',' that',' involves',' training',' to',' to',' to',' to',' from',' from',' data',' data',' or'], accept:10},
@@ -338,6 +344,12 @@ let leftSpeed=1000, rightSpeed=1000;
 
 const leftBox = document.getElementById('left-box');
 const rightBox = document.getElementById('right-box');
+const arrowLabel = document.getElementById('arrow-label');
+
+function updateArrow() {
+  const ex = EXAMPLES[exampleIdx];
+  arrowLabel.textContent = `${ex.arrowLeft}\u2009→\u2009${ex.arrowRight}`;
+}
 
 function makeTok(text, cls='') {
   const s = document.createElement('span');
@@ -422,6 +434,8 @@ function restart() {
   const h = EXAMPLES[exampleIdx].boxHeight;
   leftBox.style.height = h;
   rightBox.style.height = h;
+  document.querySelector('.arrow-wrap').style.height = h;
+  updateArrow();
   addLeftToken();
   runRight();
 }
