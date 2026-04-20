@@ -46,6 +46,20 @@
     .arrow-steps { font-family: var(--font-sans); font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
     .step-badge { font-family: var(--font-sans); font-size: 17px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; padding: 2px 10px; color: var(--color-text-secondary); margin-top: .5rem; display: inline-block; }
     .controls { display: flex; gap: 8px; margin-top: 1.25rem; flex-wrap: wrap; }
+    @media (max-width: 975px) {
+      .tok { font-size: 11px; }
+      .arrow { font-size: 0.585rem; }
+      .arrow-steps { font-size: 8px; }
+      .wrap { gap: 0; }
+      .arrow-wrap { margin: 0 -0.5rem; }
+    }
+    @media (max-width: 670px) {
+      .wrap { gap: 0; flex-direction: column; }
+      .wrap .panel { width: 100%; }
+      .arrow-wrap { display: none; }
+      .panel > .subtitle { font-size: 80%; }
+      .code-box { line-height: 1; }
+    }
   </style>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
